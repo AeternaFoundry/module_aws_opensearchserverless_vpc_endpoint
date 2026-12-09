@@ -6,5 +6,14 @@ resource "aws_opensearchserverless_vpc_endpoint" "opensearchserverless_vpc_endpo
   vpc_id             = each.value.vpc_id
   region             = each.value.region
   security_group_ids = each.value.security_group_ids
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
